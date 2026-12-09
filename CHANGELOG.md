@@ -10,6 +10,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Retarget Jellyfin 12.4 and .NET 10, using the server's SkiaSharp 3.119.4.
 - Secret scanning runs Gitleaks 8.30.1 from a digest-pinned container image instead of downloading a release archive in the job.
 
+### Fixed
+- `Placard.Tests` references SkiaSharp directly: the plugin's compile-only reference left the test
+  host without the managed assembly, so every test failed to load.
+
+### Removed
+- One-off setup scripts already run for the 1.0.0 release (`setup_mirror.py`, `recon_mirrors.py`,
+  `gh_release.py`, `add_repo_check.py`, `install_official.py`); git history keeps them.
+
 ## [1.0.0] - 2026-07-19
 
 ### Added
